@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Todo List</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <h1>My Tasks</h1>
+            <p>Keep track of your daily tasks</p>
+        </header>
+
+
+        <!-- Add Task -->
+        <div class="add-task">
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="What needs to be done?"
+            >
+
+            <button id="addTaskBtn">
+                Add Task
+            </button>
+
+        </div>
+
+
+        <!-- Search -->
+        <div class="search">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search tasks..."
+            >
+
+        </div>
+
+
+        <!-- Filters -->
+        <div class="filters">
+
+            <button
+                class="filter active"
+                data-filter="all"
+            >
+                All
+            </button>
+
+            <button
+                class="filter"
+                data-filter="active"
+            >
+                Active
+            </button>
+
+            <button
+                class="filter"
+                data-filter="completed"
+            >
+                Completed
+            </button>
+
+        </div>
+
+
+        <!-- Task List -->
+        <div id="taskList" class="task-list"></div>
+
+
+        <!-- Empty Message -->
+        <div id="emptyMessage" class="empty-message">
+            No tasks found.
+        </div>
+
+
+        <!-- Footer -->
+        <div class="footer">
+
+            <span id="taskCount">
+                0 tasks
+            </span>
+
+            <button id="clearCompleted">
+                Clear completed
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
