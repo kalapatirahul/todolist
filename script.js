@@ -14,6 +14,9 @@ let currentFilter = "all";
 const taskInput =
     document.getElementById("taskInput");
 
+const dueDateTime =
+    document.getElementById("dueDateTime");
+
 const addTaskBtn =
     document.getElementById("addTaskBtn");
 
@@ -44,7 +47,16 @@ function loadTasks() {
 
     if (savedTasks) {
 
-        tasks = JSON.parse(savedTasks);
+        try {
+
+            tasks =
+                JSON.parse(savedTasks);
+
+        } catch (error) {
+
+            tasks = [];
+
+        }
 
     }
 
@@ -66,6 +78,43 @@ function saveTasks() {
 
 
 // ================================
+// FORMAT DATE
+// ================================
+
+function formatDate(date) {
+
+    return new Date(date).toLocaleString(
+        "en-IN",
+        {
+            dateStyle: "medium",
+            timeStyle: "short"
+        }
+    );
+
+}
+
+
+// ================================
+// CHECK OVERDUE
+// ================================
+
+function isOverdue(task) {
+
+    if (
+        task.completed ||
+        !task.dueAt
+    ) {
+
+        return false;
+
+    }
+
+    return new Date(task.dueAt) < new Date();
+
+}
+
+
+// ================================
 // ADD TASK
 // ================================
 
@@ -74,10 +123,21 @@ function addTask() {
     const text =
         taskInput.value.trim();
 
+    const dueAt =
+        dueDateTime.value;
+
 
     if (text === "") {
 
         alert("Please enter a task.");
+
+        return;
+    }
+
+
+    if (dueAt === "") {
+
+        alert("Please select a due date and time.");
 
         return;
     }
@@ -89,7 +149,11 @@ function addTask() {
 
         text: text,
 
-        completed: false
+        completed: false,
+
+        createdAt: new Date().toISOString(),
+
+        dueAt: new Date(dueAt).toISOString()
 
     };
 
@@ -101,6 +165,8 @@ function addTask() {
 
 
     taskInput.value = "";
+
+    dueDateTime.value = "";
 
 
     renderTasks();
@@ -143,7 +209,9 @@ function editTask(id) {
 
 
     if (!task) {
+
         return;
+
     }
 
 
@@ -185,7 +253,9 @@ function toggleTask(id) {
 
 
     if (!task) {
+
         return;
+
     }
 
 
@@ -318,7 +388,18 @@ function renderTasks() {
             }
 
 
-            // Checkbox
+            if (isOverdue(task)) {
+
+                taskElement.classList.add(
+                    "overdue"
+                );
+
+            }
+
+
+            // =========================
+            // CHECKBOX
+            // =========================
 
             const checkbox =
                 document.createElement("input");
@@ -338,6 +419,18 @@ function renderTasks() {
                 task.id;
 
 
+            // =========================
+            // TASK CONTENT
+            // =========================
+
+            const content =
+                document.createElement("div");
+
+
+            content.className =
+                "task-content";
+
+
             // Task title
 
             const title =
@@ -351,7 +444,87 @@ function renderTasks() {
                 task.text;
 
 
-            // Actions
+            // =========================
+            // TASK DATES
+            // =========================
+
+            const dates =
+                document.createElement("div");
+
+
+            dates.className =
+                "task-dates";
+
+
+            // Created date
+
+            const createdDate =
+                document.createElement("span");
+
+
+            createdDate.className =
+                "created-date";
+
+
+            if (task.createdAt) {
+
+                createdDate.textContent =
+                    `Created: ${formatDate(task.createdAt)}`;
+
+            } else {
+
+                createdDate.textContent =
+                    "Created: Unknown";
+
+            }
+
+
+            // Due date
+
+            const dueDate =
+                document.createElement("span");
+
+
+            dueDate.className =
+                "due-date";
+
+
+            if (task.dueAt) {
+
+                dueDate.textContent =
+                    `Due: ${formatDate(task.dueAt)}`;
+
+            } else {
+
+                dueDate.textContent =
+                    "Due: Not set";
+
+            }
+
+
+            dates.appendChild(
+                createdDate
+            );
+
+            dates.appendChild(
+                dueDate
+            );
+
+
+            // Add title and dates
+
+            content.appendChild(
+                title
+            );
+
+            content.appendChild(
+                dates
+            );
+
+
+            // =========================
+            // ACTIONS
+            // =========================
 
             const actions =
                 document.createElement("div");
@@ -404,14 +577,16 @@ function renderTasks() {
             );
 
 
-            // Add everything
+            // =========================
+            // ADD EVERYTHING
+            // =========================
 
             taskElement.appendChild(
                 checkbox
             );
 
             taskElement.appendChild(
-                title
+                content
             );
 
             taskElement.appendChild(
