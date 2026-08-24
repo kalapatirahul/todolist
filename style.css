@@ -101,6 +101,23 @@ header p {
 }
 
 
+/* =========================
+   DATE & TIME INPUTS
+========================= */
+
+.add-task input[type="datetime-local"] {
+    flex: 0 0 190px;
+
+    color: #374151;
+
+    background: #ffffff;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
 button {
     cursor: pointer;
 
@@ -239,16 +256,29 @@ button {
 }
 
 
+/* =========================
+   TASK CONTENT
+========================= */
+
+.task-content {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
 /* Task text */
 
 .task-title {
-    flex: 1;
+    display: block;
 
     font-size: 14px;
 
     color: #333;
 
     word-break: break-word;
+
+    margin-bottom: 5px;
 }
 
 
@@ -260,6 +290,52 @@ button {
 
 
 /* =========================
+   TASK DATES
+========================= */
+
+.task-dates {
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-size: 11px;
+
+    color: #9ca3af;
+}
+
+.created-date,
+.due-date {
+    display: inline-block;
+}
+
+.due-date {
+    color: #6b7280;
+}
+
+
+/* Overdue task */
+
+.task.overdue .due-date {
+    color: #dc2626;
+
+    font-weight: 600;
+}
+
+
+/* Completed task date */
+
+.task.completed .task-dates {
+    color: #b5b9c0;
+}
+
+.task.completed .due-date {
+    color: #b5b9c0;
+}
+
+
+/* =========================
    TASK ACTIONS
 ========================= */
 
@@ -267,6 +343,8 @@ button {
     display: flex;
 
     gap: 5px;
+
+    flex-shrink: 0;
 }
 
 .edit-btn,
@@ -367,6 +445,12 @@ button {
         flex-direction: column;
     }
 
+    .add-task input[type="datetime-local"] {
+        flex: 1;
+
+        width: 100%;
+    }
+
     #addTaskBtn {
         width: 100%;
     }
@@ -377,6 +461,10 @@ button {
 
     .task {
         align-items: flex-start;
+    }
+
+    .task-actions {
+        flex-direction: column;
     }
 
 }
